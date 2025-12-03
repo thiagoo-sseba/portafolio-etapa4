@@ -1,0 +1,48 @@
+<%- include('./partials/header') %>
+
+<main class="home-container">
+
+  <section class="intro-box">
+    <img src="/img/telemaco.png" alt="Foto de perfil" class="intro-foto">
+    <div class="intro-texto">
+      <h2>Hola, soy Thiago Sebastian Peralta</h2>
+      <p>Estudiante de informática. Bienvenido a mi portafolio proyecto.</p>
+    </div>
+  </section>
+
+  
+  <section class="recent-box">
+    <div class="recent-header">
+      <h2>Proyectos recientes</h2>
+    </div>
+
+    <div class="recent-grid">
+
+      <% if (projects && projects.length > 0) { %>
+        <% projects.slice(0, 2).forEach(proyecto => { %>
+          <article class="card-proyecto">
+            <div class="card-body">
+              <h3><%= proyecto.nombre %></h3>
+              <p><%= proyecto.descripcion %></p>
+            </div>
+
+            <a href="/portafolio/item/<%= proyecto.id %>" class="card-link">
+              Ver proyecto →
+            </a>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <p class="no-projects-msg">Aún no hay proyectos cargados.</p>
+      <% } %>
+
+    </div>
+
+    <div class="ver-mas-container">
+      <a href="/portafolio" class="btn-ver-mas">Explorar todos los proyectos</a>
+    </div>
+
+  </section>
+
+</main>
+
+<%- include('./partials/footer') %>

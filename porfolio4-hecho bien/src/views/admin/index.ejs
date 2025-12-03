@@ -1,0 +1,62 @@
+<%- include('../partials/header') %>
+
+<main class="container">
+
+  <div class="header-row">
+    <h2>Proyectos cargados</h2>
+    <a href="/admin/create" class="btn-primary">+ Nuevo proyecto</a>
+  </div>
+
+  <% if (!projects || projects.length === 0) { %>
+    <p class="no-projects">No hay proyectos cargados todavía.</p>
+  <% } else { %>
+
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Tecnologías</th>
+          <th>Portada</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% projects.forEach(p => { %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.nombre %></td>
+            <td><%= p.descripcion %></td>
+            <td><%= p.tecnologias %></td>
+
+            <td>
+              <% if (p.portada) { %>
+                <img src="<%= p.portada %>" alt="Portada" class="thumb-img">
+              <% } else { %>
+                <em>Sin imagen</em>
+              <% } %>
+            </td>
+
+            <td class="action-buttons">
+              <a href="/admin/edit/<%= p.id %>" class="btn-edit">Editar</a>
+
+              <form action="/admin/delete/<%= p.id %>?_method=DELETE" 
+                    method="post" class="inline-form">
+                <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar?')">
+                  Eliminar
+                </button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+
+    </table>
+
+  <% } %>
+
+</main>
+
+<%- include('../partials/footer') %>

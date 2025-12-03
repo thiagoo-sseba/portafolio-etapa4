@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+
+<main>
+  <h2>Nuevo proyecto</h2>
+
+  <form action="/admin/create" method="post" class="formulario-admin">
+
+    <label>Nombre del proyecto:</label>
+    <input type="text" name="nombre" required>
+
+    <label>Descripción:</label>
+    <textarea name="descripcion" rows="3" required></textarea>
+
+    <label>Portada (ruta dentro de public/):</label>
+    <input type="text" name="portada">
+
+    <label>Tecnologías:</label>
+    <input type="text" name="tecnologias" placeholder="Ej: HTML, CSS, JS">
+
+    <button type="submit" class="boton">Crear</button>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>

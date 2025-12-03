@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+
+<main class="container">
+  <article class="item-detalle">
+
+    <h2><%= project.nombre %></h2>
+
+    <p><strong>Tecnologías:</strong> <%= project.tecnologias %></p>
+
+    <p><%= project.descripcion %></p>
+
+    <% if (project.portada) { %>
+      <img src="<%= project.portada %>" 
+           alt="<%= project.nombre %>" 
+           style="max-width: 100%; height: auto;">
+    <% } %>
+
+    <p><a href="/portafolio">← Volver a la lista</a></p>
+  </article>
+</main>
+
+<%- include('../partials/footer') %>

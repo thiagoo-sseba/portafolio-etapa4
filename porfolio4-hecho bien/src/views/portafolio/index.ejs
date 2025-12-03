@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+
+<main class="container">
+
+  <aside class="filtros">
+    <h3>Filtrar por:</h3>
+    <ul>
+      <li><a href="/portafolio?tech=HTML">HTML/CSS</a></li>
+      <li><a href="/portafolio?tech=JS">JavaScript</a></li>
+      <li><a href="/portafolio?tech=PHP">PHP</a></li>
+      <li><a href="/portafolio?tech=C%2B%2B">C++</a></li>
+      <li><a href="/portafolio">Todos</a></li>
+    </ul>
+  </aside>
+
+  <section class="lista-proyectos">
+
+    <% if (projects.length === 0) { %>
+      <p>No hay proyectos para mostrar.</p>
+    <% } %>
+
+    <% projects.forEach(project => { %>
+      <article class="proyecto">
+
+        <h3><%= project.nombre %></h3>
+
+        <p>
+          <%= project.descripcion ? project.descripcion.slice(0, 80) : "Sin descripción" %>
+        </p>
+
+        <% if (project.portada) { %>
+          <img src="<%= project.portada %>" 
+               alt="<%= project.nombre %>" 
+               style="max-width: 200px;">
+        <% } %>
+
+        <a href="/portafolio/item/<%= project.id %>">Ver más</a>
+
+      </article>
+    <% }) %>
+
+  </section>
+
+</main>
+
+<%- include('../partials/footer') %>
